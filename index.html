@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem Regressiva - Datas Especiais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        p.subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .card.emoji {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            opacity: 0.95;
+        }
+
+        .card .date {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .countdown {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .unit {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .passed {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .card.hoje {
+            border: 2.5px solid #ffd700;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 215, 0, 0.14);
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.85rem;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .countdown { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Contagem Regressiva</h1>
+            <p class="subtitle">Faltam poucos dias para as datas mais especiais 🎉</p>
+        </header>
+
+        <div class="cards-grid">
+            <!-- Kael - 18 de janeiro -->
+            <div class="card" id="card-kael">
+                <span class="emoji">🎂</span>
+                <h3>Aniversário do Kael</h3>
+                <span class="date" id="date-kael">18 de janeiro</span>
+                <span class="countdown" id="count-kael">--</span>
+                <span class="unit" id="unit-kael">dias</span>
+            </div>
+
+            <!-- Natal - 25 de dezembro -->
+            <div class="card" id="card-natal">
+                <span class="emoji">🎄</span>
+                <h3>Natal</h3>
+                <span class="date" id="date-natal">25 de dezembro</span>
+                <span class="countdown" id="count-natal">--</span>
+                <span class="unit" id="unit-natal">dias</span>
+            </div>
+
+            <!-- Paulo - 10 de maio -->
+            <div class="card" id="card-paulo">
+                <span class="emoji">🎂</span>
+                <h3>Aniversário do Paulo</h3>
+                <span class="date" id="date-paulo">10 de maio</span>
+                <span class="countdown" id="count-paulo">--</span>
+                <span class="unit" id="unit-paulo">dias</span>
+            </div>
+
+            <!-- Keli - 28 de março -->
+            <div class="card" id="card-keli">
+                <span class="emoji">🎂</span>
+                <h3>Aniversário da Keli</h3>
+                <span class="date" id="date-keli">28 de março</span>
+                <span class="countdown" id="count-keli">--</span>
+                <span class="unit" id="unit-keli">dias</span>
+            </div>
+
+        </div>
+
+        <footer>
+            Feito com ❤️ para não esquecer nenhuma data especial.
+        </footer>
+    </div>
+
+    <script>
+        const datas = [
+            { id: 'kael', mes: 0, dia: 18, nome: 'Kael' },           // janeiro (mes 0)
+            { id: 'natal', mes: 11, dia: 25, nome: 'Natal' },        // dezembro
+            { id: 'paulo', mes: 4, dia: 10, nome: 'Paulo' },         // maio
+            { id: 'keli', mes: 2, dia: 28, nome: 'Keli' },           // março
+        ];
+
+        const nomesMes = [
+            'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+            'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+        ];
+
+        function atualizarContagem() {
+            const agora = new Date();
+            // Data de hoje zerada (00:00) para comparar apenas dia/mês/ano
+            const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+            const resultados = [];
+
+            datas.forEach(info => {
+                // Data alvo neste ano (00:00)
+                let alvo = new Date(agora.getFullYear(), info.mes, info.dia);
+
+                // Diferença em dias entre hoje e a data alvo
+                let diffDias = Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
+
+                // Se já passou este ano, vai para o próximo
+                if (diffDias < 0) {
+                    alvo = new Date(agora.getFullYear() + 1, info.mes, info.dia);
+                    diffDias = Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
+                }
+
+                const elCount = document.getElementById(`count-${info.id}`);
+                const elUnit = document.getElementById(`unit-${info.id}`);
+                const elDate = document.getElementById(`date-${info.id}`);
+                const elCard = document.getElementById(`card-${info.id}`);
+
+                if (elCount) {
+                    elCount.textContent = diffDias;
+                }
+
+                if (elDate) {
+                    elDate.textContent = `${info.dia} de ${nomesMes[info.mes]}`;
+                }
+
+                if (diffDias === 0) {
+                    elCard.classList.add('hoje');
+                    elCard.classList.remove('passed');
+                    elCount.textContent = 'Hoje! 🎉';
+                    if (elUnit) elUnit.style.display = 'none';
+
+                    // Efeito de confete automático para a data de hoje (dispara após o DOM renderizar)
+                    setTimeout(() => {
+                        confetti({
+                            particleCount: 200,
+                            spread: 90,
+                            origin: { y: 0.2 },
+                            colors: ['#ffd700', '#ffffff', '#ff6b6b', '#4ecdc4'],
+                            disableForReducedMotion: false
+                        });
+                    }, 600);
+                } else {
+                    elCard.classList.remove('hoje', 'passed');
+                    if (elUnit) {
+                        elUnit.style.display = 'inline';
+                        elUnit.textContent = diffDias === 1 ? 'dia' : 'dias';
+                    }
+                }
+
+                resultados.push({ id: info.id, diffDias });
+            });
+
+            // Ordena os cards da data mais próxima para a mais distante
+            resultados.sort((a, b) => a.diffDias - b.diffDias);
+            const container = document.querySelector('.cards-grid');
+            resultados.forEach(r => {
+                const card = document.getElementById(`card-${r.id}`);
+                if (card && container) {
+                    container.appendChild(card);
+                }
+            });
+
+            // Debounce para confete no clique do card
+            let ultimoConfete = 0;
+            const TEMPO_DEBOUNCE = 2000; // 2 segundos entre cliques
+
+            function dispararConfete(card) {
+                const agora = Date.now();
+                if (agora - ultimoConfete < TEMPO_DEBOUNCE) return;
+                ultimoConfete = agora;
+
+                const rect = card.getBoundingClientRect();
+                const x = (rect.left + rect.width / 2) / window.innerWidth;
+                const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { x, y },
+                    colors: ['#ffd700', '#ffffff', '#ff6b6b', '#4ecdc4'],
+                    disableForReducedMotion: false
+                });
+            }
+
+            // Adiciona clique em cada card (só dispara confete se for hoje)
+            document.querySelectorAll('.card').forEach(card => {
+                if (card.classList.contains('hoje')) {
+                    card.style.cursor = 'pointer';
+                    card.addEventListener('click', () => {
+                        dispararConfete(card);
+                    });
+                }
+            });
+        }
+
+        atualizarContagem();
+    </script>
+</body>
+</html>
