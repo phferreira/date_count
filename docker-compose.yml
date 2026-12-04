@@ -1,9 +1,9 @@
 services:
   date-count:
-    image: nginx:alpine
+    build: .
     container_name: date-count
     ports:
-      - "9002:80"
+      - "9002:8000"
     volumes:
       - ./:/usr/share/nginx/html:ro
     restart: unless-stopped
