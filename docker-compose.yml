@@ -3,7 +3,7 @@ services:
     image: nginx:alpine
     container_name: date-count
     ports:
-      - "80:80"
+      - "9002:80"
     volumes:
       - ./:/usr/share/nginx/html:ro
     restart: unless-stopped
