@@ -4,6 +4,4 @@ services:
     container_name: date-count
     ports:
       - "9002:8000"
-    volumes:
-      - ./index.html:/app/index.html:ro
     restart: unless-stopped
