@@ -5,5 +5,5 @@ services:
     ports:
       - "9002:8000"
     volumes:
-      - ./:/usr/share/nginx/html:ro
+      - ./:/app:ro
     restart: unless-stopped

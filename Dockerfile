@@ -1,8 +1,13 @@
-FROM nginx:alpine
+FROM node:alpine
 
-COPY index.html /usr/share/nginx/html/index.html
-COPY default.conf /etc/nginx/conf.d/default.conf
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY index.html ./
+COPY server.js ./
 
 EXPOSE 8000
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "server.js"]
